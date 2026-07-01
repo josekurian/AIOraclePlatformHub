@@ -1,0 +1,40 @@
+{
+  "adapters": [
+    {
+      "engine_name": "AISecurityEngine",
+      "mode": "mock",
+      "operations": ["evaluate_request", "evaluate_tool", "route_approval", "finalize_audit"],
+      "write_capable": false
+    },
+    {
+      "engine_name": "AIRulesEngineO",
+      "mode": "mock",
+      "operations": ["evaluate", "evaluate_urf", "agents/evaluate", "governance/guardrails/check"],
+      "write_capable": false
+    },
+    {
+      "engine_name": "AIMemoryEngine",
+      "mode": "mock",
+      "operations": ["retrieve_context", "remember", "lifecycle", "metrics"],
+      "write_capable": true
+    },
+    {
+      "engine_name": "AIAgentFactory",
+      "mode": "mock",
+      "operations": ["agent-studio-plan", "run-runtime", "execute-graph", "authorize-mcp-tool", "import-openapi-tools"],
+      "write_capable": true
+    },
+    {
+      "engine_name": "AIOICEngine",
+      "mode": "mock",
+      "operations": ["POST /agent/aioic/run"],
+      "write_capable": true
+    },
+    {
+      "engine_name": "AIAIDPENgine",
+      "mode": "mock",
+      "operations": ["agent_hub", "mcp_gateway", "catalog", "rag", "sql", "mlops"],
+      "write_capable": true
+    }
+  ]
+}

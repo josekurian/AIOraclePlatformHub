@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oracle Hybrid AI Automation Platform for Fusion Applications Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css?v=agentic-hints-1" />
+  </head>
+  <body>
+    <noscript>AIOraclePlatformHub requires JavaScript for the interactive dashboard, menu pages, and live backend tests.</noscript>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Application navigation">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <strong>AIOraclePlatformHub</strong>
+            <span>Oracle AI Automation Workbench</span>
+          </div>
+        </div>
+        <nav>
+          <a class="active" href="#dashboard" data-page="dashboard">Dashboard</a>
+          <a href="#fusion" data-page="fusion">Fusion Applications</a>
+          <a href="#erp" data-page="erp">ERP</a>
+          <a href="#epm" data-page="epm">EPM</a>
+          <a href="#scm" data-page="scm">SCM</a>
+          <a href="#hcm" data-page="hcm">HCM</a>
+          <a href="#cx" data-page="cx">CX</a>
+          <a href="#common" data-page="common">Common Platform</a>
+          <a href="#agentic-apps" data-page="agentic-apps">Agentic Apps</a>
+          <a href="#agents" data-page="agents">AI Agents</a>
+          <a href="#workflows" data-page="workflows">AI Workflows</a>
+          <a href="#mcp" data-page="mcp">MCP + Tools</a>
+          <a href="#approvals" data-page="approvals">Approvals</a>
+          <a href="#observability" data-page="observability">Observability</a>
+          <a href="#testing" data-page="testing">API Test Console</a>
+          <a href="#documentation" data-page="documentation">Documentation</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 id="dashboardTitle">Oracle Hybrid AI Automation Platform for Fusion Applications Dashboard</h1>
+            <p id="dashboardSubtitle">Oracle Fusion Applications, common middleware services, AI agents, AI workflows, MCP tools, and governed customer automation in one frontend.</p>
+          </div>
+          <div class="header-actions">
+            <input id="globalSearch" type="search" placeholder="Search modules, agents, workflows..." aria-label="Search modules, agents, workflows" />
+            <button type="button" id="regressionButton">Run Frontend Regression</button>
+          </div>
+        </header>
+
+        <div id="dashboardPage" class="page-panel active-page">
+          <section class="stat-grid" aria-label="Fusion Applications summary">
+            <article><strong id="statFusionApplications">0</strong><span>Fusion Applications</span></article>
+            <article><strong id="statModuleAreas">0</strong><span>Module Areas</span></article>
+            <article><strong id="statAgents">0</strong><span>Module AI Agents</span></article>
+            <article><strong id="statWorkflows">0</strong><span>Module AI Workflows</span></article>
+            <article><strong id="statApis">0</strong><span>Existing Core APIs Preserved</span></article>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <h2>Input Channels Enabled</h2>
+            </div>
+            <div id="inputChannels" class="channel-grid"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <h2>Fusion Applications Coverage</h2>
+            </div>
+            <div id="applicationCards" class="application-grid"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <h2>Preserved Existing AIOraclePlatformHub Capabilities</h2>
+            </div>
+            <div id="featureCards" class="feature-grid"></div>
+          </section>
+        </div>
+
+        <section id="detailPage" class="page-panel section"></section>
+
+        <section id="mcpPage" class="page-panel section two-column">
+          <article class="panel">
+            <div class="section-heading">
+              <h2>MCP and Tool Registry</h2>
+              <p>Governed namespaces, side effects, approvals, output classification, and deferred tool search.</p>
+            </div>
+            <div class="tool-search">
+              <input id="toolSearch" type="search" placeholder="Search tools" aria-label="Search tools" />
+              <select id="toolNamespace" aria-label="Tool namespace">
+                <option value="">All namespaces</option>
+              </select>
+            </div>
+            <div id="tools" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-heading">
+              <h2>Common Middleware Services</h2>
+              <p>Registered MCP servers and ownership boundaries.</p>
+            </div>
+            <div id="mcpServers" class="list"></div>
+          </article>
+        </section>
+
+        <section id="testingPage" class="page-panel section two-column">
+          <form id="requestForm" class="panel">
+            <div class="section-heading">
+              <h2>Customer Test Console</h2>
+              <p>Run governed automation through the live backend.</p>
+            </div>
+
+            <label>
+              Prompt
+              <textarea id="prompt" rows="4">Automate employee onboarding across Fusion HCM and OIC.</textarea>
+            </label>
+
+            <div class="form-grid">
+              <label>
+                Customer
+                <select id="customer"></select>
+              </label>
+              <label>
+                Environment
+                <select id="environment">
+                  <option value="nonprod">Nonprod</option>
+                  <option value="prod">Prod</option>
+                  <option value="test">Test</option>
+                  <option value="dev">Dev</option>
+                </select>
+              </label>
+              <label>
+                Data residency
+                <select id="residency">
+                  <option value="us">US</option>
+                  <option value="eu">EU</option>
+                </select>
+              </label>
+              <label>
+                Risk tolerance
+                <select id="riskTolerance">
+                  <option value="dry_run">Dry run</option>
+                  <option value="read_only">Read only</option>
+                  <option value="controlled_write">Controlled write</option>
+                  <option value="high_impact">High impact</option>
+                </select>
+              </label>
+              <label>
+                Input channel
+                <select id="inputChannel">
+                  <option value="prompt">Prompt</option>
+                  <option value="rest_api">REST API</option>
+                  <option value="event">Event</option>
+                  <option value="webhook">Webhook</option>
+                  <option value="oracle_application_action">Oracle application action</option>
+                  <option value="mcp_entry">MCP-compatible entry</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>Oracle products</legend>
+              <label><input type="checkbox" name="product" value="fusion_hcm" checked /> Fusion HCM</label>
+              <label><input type="checkbox" name="product" value="oic" checked /> OIC</label>
+              <label><input type="checkbox" name="product" value="aidp" /> AIDP</label>
+              <label><input type="checkbox" name="product" value="catalog" /> Catalog</label>
+            </fieldset>
+
+            <div class="toggle-row">
+              <label><input type="checkbox" id="dryRun" checked /> Dry run</label>
+              <label><input type="checkbox" id="containsPii" checked /> Contains PII</label>
+            </div>
+
+            <div class="button-row">
+              <button type="submit">Run request</button>
+              <button type="button" class="secondary" id="testInputChannelsButton">Test all input channels</button>
+              <button type="button" class="secondary" data-scenario="data">AIDP workflow</button>
+              <button type="button" class="secondary" data-scenario="approval">Approval path</button>
+              <button type="button" class="secondary" data-scenario="denial">Policy denial</button>
+            </div>
+          </form>
+
+          <article class="panel" aria-live="polite">
+            <div class="section-heading">
+              <h2 id="resultTitle">No request run yet</h2>
+              <p>Latest result</p>
+            </div>
+            <div id="resultBody" class="empty-state">Submit a request to inspect governance, execution, evidence, next actions, and rollback details.</div>
+          </article>
+        </section>
+
+        <section id="documentationPage" class="page-panel section">
+          <div class="section-heading">
+            <h2>Application and API Documentation</h2>
+            <p>Overview, purpose, use cases, request and response contracts, workflow types, endpoints, testing, and operating guidance.</p>
+          </div>
+          <div id="documentationContent" class="documentation-grid"></div>
+        </section>
+
+        <section id="overviewPanels" class="page-panel section dashboard-panels">
+          <article class="panel" id="observability">
+            <div class="section-heading"><h2>Production Readiness</h2></div>
+            <div id="readiness" class="list"></div>
+          </article>
+          <article class="panel" id="agents">
+            <div class="section-heading"><h2>Engines and Agents</h2></div>
+            <div id="catalog" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-heading"><h2>Enterprise</h2></div>
+            <div id="enterprise" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-heading"><h2>Agent Marketplace</h2></div>
+            <div id="marketplace" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-heading"><h2>Control Tower</h2></div>
+            <div id="controlTower" class="list"></div>
+          </article>
+          <article class="panel" id="workflows">
+            <div class="section-heading"><h2>Recent Workflows</h2></div>
+            <div id="workflowList" class="list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="channelModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="channelModalTitle">
+        <header class="modal-header">
+          <div>
+            <p class="modal-eyebrow">Input channel test</p>
+            <h2 id="channelModalTitle">Input Channel</h2>
+          </div>
+          <button type="button" class="icon-button" id="closeChannelModal" aria-label="Close input channel test">×</button>
+        </header>
+        <div class="modal-body">
+          <article class="modal-panel">
+            <h3>Purpose</h3>
+            <p id="channelPurpose"></p>
+          </article>
+          <article class="modal-panel">
+            <h3>When to use</h3>
+            <p id="channelWhenToUse"></p>
+          </article>
+          <article class="modal-panel">
+            <h3>What this test validates</h3>
+            <ul id="channelValidations"></ul>
+          </article>
+          <article class="modal-panel">
+            <h3>Sample request</h3>
+            <pre id="channelSampleRequest"></pre>
+          </article>
+          <article class="modal-panel">
+            <h3>Sample response</h3>
+            <pre id="channelSampleResponse"></pre>
+          </article>
+          <article class="modal-panel">
+            <h3>Explanation</h3>
+            <p id="channelExplanation"></p>
+          </article>
+        </div>
+        <footer class="modal-actions">
+          <span id="channelEndpointHint"></span>
+          <div>
+            <button type="button" class="secondary" id="copyChannelRequest">Copy sample request</button>
+            <button type="button" id="runChannelTest">Run channel test</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <script src="/static/app.js?v=channel-modal-3"></script>
+  </body>
+</html>
